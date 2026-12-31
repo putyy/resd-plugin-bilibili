@@ -319,7 +319,7 @@ function playResource(payload, request, pageContext) {
     ],
     requiredTracks: ["video", "audio"],
     capabilities: ["download", "preview", "open", "copy"],
-    preview: {renderer: "video", mode: "range-proxy", mime: videoMime, codecs: stringValue(video.codecs), trackId: "video"},
+    preview: {renderer: "video", mode: "range-proxy", mime: videoMime, codecs: stringValue(video.codecs), trackId: "video", audioTrackId: "audio"},
     technical: {mime: "video/mp4", container: "mp4", codecs: [stringValue(video.codecs), stringValue(audio.codecs)].filter(Boolean).join(",")},
     lifecycle: expiration ? {expiresAt: expiration} : {},
     metadata: {
